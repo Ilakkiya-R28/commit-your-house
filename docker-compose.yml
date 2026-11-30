@@ -1,0 +1,10 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: commit-your-house-ha
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./ha:/config
+    restart: unless-stopped
+

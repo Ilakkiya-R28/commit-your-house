@@ -1,0 +1,12 @@
+default_config:
+
+demo:
+
+input_boolean:
+  crypt_kitchen:
+    name: Crypt Kitchen
+  attic:
+    name: Attic
+  seance_room:
+    name: Seance Room
+
