@@ -1,0 +1,345 @@
+{
+  "pbtResults": {
+    "1.2 Write property test for protected-domain/entity classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1796103342626
+    },
+    "2.3 Write property test for plan construction": {
+      "status": "passed",
+      "lastRunTimestamp": 1796108501506
+    },
+    "2.4 Write property test for the safety invariant on classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1796108955010
+    },
+    "2.7 Write property test for tag name collision resolution": {
+      "status": "passed",
+      "lastRunTimestamp": 1796109189683
+    },
+    "2.8 Write property test for scene name and sha validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796109423261
+    },
+    "4.2 Write property test for `flush()`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796110027603
+    },
+    "5.2 Write property test for the read-only scope of `planRewind`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796110807760
+    },
+    "5.3 Write property test for the scene save/list round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796112057530
+    },
+    "5.4 Write property test for scene sha validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796112422914
+    },
+    "5.5 Write property test for planScene/planRewind equivalence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796112903238
+    }
+  },
+  "executionHistory": {
+    "1.1 Implement `daemon/safety/index.ts`": [
+      {
+        "executionId": "00f18c66-7a00-4c18-9c25-90ca473d800b",
+        "chatSessionId": "sess_aa3e3b6a-0263-4b70-8973-5b8e53b62636",
+        "timestamp": 1796102824867
+      },
+      {
+        "executionId": "00f18c66-7a00-4c18-9c25-90ca473d800b",
+        "chatSessionId": "sess_aa3e3b6a-0263-4b70-8973-5b8e53b62636",
+        "timestamp": 1796102902870
+      }
+    ],
+    "1.3 Write unit tests for `daemon/safety/index.ts`": [
+      {
+        "executionId": "00f18c66-7a00-4c18-9c25-90ca473d800b",
+        "chatSessionId": "sess_aa3e3b6a-0263-4b70-8973-5b8e53b62636",
+        "timestamp": 1796102914297
+      },
+      {
+        "executionId": "00f18c66-7a00-4c18-9c25-90ca473d800b",
+        "chatSessionId": "sess_aa3e3b6a-0263-4b70-8973-5b8e53b62636",
+        "timestamp": 1796103066471
+      }
+    ],
+    "1. Implement the safety policy module": [
+      {
+        "executionId": "00f18c66-7a00-4c18-9c25-90ca473d800b",
+        "chatSessionId": "sess_aa3e3b6a-0263-4b70-8973-5b8e53b62636",
+        "timestamp": 1796103068904
+      }
+    ],
+    "1.2 Write property test for protected-domain/entity classification": [
+      {
+        "executionId": "f72d13de-a54d-42a6-ae94-4dcae127fb57",
+        "chatSessionId": "sess_5c1af3ac-38e5-4ae6-ab09-5897117b9543",
+        "timestamp": 1796103249825
+      },
+      {
+        "executionId": "f72d13de-a54d-42a6-ae94-4dcae127fb57",
+        "chatSessionId": "sess_5c1af3ac-38e5-4ae6-ab09-5897117b9543",
+        "timestamp": 1796103358088
+      }
+    ],
+    "2.1 Implement `daemon/time-travel/types.ts`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796105898506
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106225874
+      }
+    ],
+    "4.1 Add `flush()` to `CommitEngine`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106480068
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106764604
+      }
+    ],
+    "2.2 Implement `daemon/time-travel/plan.ts`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106771843
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106892887
+      }
+    ],
+    "2.6 Implement `daemon/time-travel/tags.ts`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106773079
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106894419
+      }
+    ],
+    "4.3 Write unit test for `flush()` with nothing pending": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106907364
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106998681
+      }
+    ],
+    "4. Add `flush()` to the commit engine": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796106999903
+      }
+    ],
+    "2.5 Write unit tests for `plan.ts`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796107005957
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796107103219
+      }
+    ],
+    "2.9 Write unit tests for `tags.ts`": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796107007287
+      },
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796107104892
+      }
+    ],
+    "2. Implement plan construction and tag naming": [
+      {
+        "executionId": "5b3790b1-1939-45b3-9750-307c33d13e9e",
+        "chatSessionId": "sess_ed5e63b8-c7da-4da3-b5de-7077f5915ac7",
+        "timestamp": 1796107105869
+      }
+    ],
+    "2.3 Write property test for plan construction": [
+      {
+        "executionId": "4c09c744-62ed-42e0-a8e7-deff1e995870",
+        "chatSessionId": "sess_e8b81601-8b0c-485e-93a8-21740a4a065d",
+        "timestamp": 1796108399148
+      },
+      {
+        "executionId": "4c09c744-62ed-42e0-a8e7-deff1e995870",
+        "chatSessionId": "sess_e8b81601-8b0c-485e-93a8-21740a4a065d",
+        "timestamp": 1796108515240
+      }
+    ],
+    "2.4 Write property test for the safety invariant on classification": [
+      {
+        "executionId": "10571be4-af61-46e4-9d43-e4290a26a46d",
+        "chatSessionId": "sess_4a48f1d0-4e4e-4587-a3f3-a8ab96c62349",
+        "timestamp": 1796108906945
+      },
+      {
+        "executionId": "10571be4-af61-46e4-9d43-e4290a26a46d",
+        "chatSessionId": "sess_4a48f1d0-4e4e-4587-a3f3-a8ab96c62349",
+        "timestamp": 1796108966522
+      }
+    ],
+    "2.7 Write property test for tag name collision resolution": [
+      {
+        "executionId": "17b0c837-8ec9-4ec2-895b-b3c8c804fe1f",
+        "chatSessionId": "sess_41959374-108f-4fad-a18f-dc6f5bcea734",
+        "timestamp": 1796109158946
+      },
+      {
+        "executionId": "17b0c837-8ec9-4ec2-895b-b3c8c804fe1f",
+        "chatSessionId": "sess_41959374-108f-4fad-a18f-dc6f5bcea734",
+        "timestamp": 1796109201500
+      }
+    ],
+    "2.8 Write property test for scene name and sha validation": [
+      {
+        "executionId": "37092c42-8370-4676-a22f-dec2b1847688",
+        "chatSessionId": "sess_feae669c-f9c8-4ad1-a93c-b9a8ec154dc1",
+        "timestamp": 1796109342561
+      },
+      {
+        "executionId": "37092c42-8370-4676-a22f-dec2b1847688",
+        "chatSessionId": "sess_feae669c-f9c8-4ad1-a93c-b9a8ec154dc1",
+        "timestamp": 1796109439395
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ab756f66-e288-45aa-b721-037d9b9dbfa1",
+        "chatSessionId": "sess_01e768f4-1e99-49df-b586-d503dac418b2",
+        "timestamp": 1796109553108
+      },
+      {
+        "executionId": "ab756f66-e288-45aa-b721-037d9b9dbfa1",
+        "chatSessionId": "sess_01e768f4-1e99-49df-b586-d503dac418b2",
+        "timestamp": 1796109748797
+      }
+    ],
+    "4.2 Write property test for `flush()`": [
+      {
+        "executionId": "7df5be0e-2406-4ed2-9e92-268deb6c627a",
+        "chatSessionId": "sess_46c7e1eb-ed74-4ff5-8130-e04b60f5cf54",
+        "timestamp": 1796109895413
+      },
+      {
+        "executionId": "7df5be0e-2406-4ed2-9e92-268deb6c627a",
+        "chatSessionId": "sess_46c7e1eb-ed74-4ff5-8130-e04b60f5cf54",
+        "timestamp": 1796110040365
+      }
+    ],
+    "5.1 Implement `planRewind` and `planScene` in `daemon/time-travel/index.ts`": [
+      {
+        "executionId": "03707696-1f84-4f5e-806a-b27a14bc721e",
+        "chatSessionId": "sess_0a198332-fc2d-4ff8-bc14-a161f076794a",
+        "timestamp": 1796110086237
+      },
+      {
+        "executionId": "03707696-1f84-4f5e-806a-b27a14bc721e",
+        "chatSessionId": "sess_0a198332-fc2d-4ff8-bc14-a161f076794a",
+        "timestamp": 1796110195688
+      }
+    ],
+    "5.6 Write unit tests for planning and scenes": [
+      {
+        "executionId": "03707696-1f84-4f5e-806a-b27a14bc721e",
+        "chatSessionId": "sess_0a198332-fc2d-4ff8-bc14-a161f076794a",
+        "timestamp": 1796110200551
+      },
+      {
+        "executionId": "03707696-1f84-4f5e-806a-b27a14bc721e",
+        "chatSessionId": "sess_0a198332-fc2d-4ff8-bc14-a161f076794a",
+        "timestamp": 1796110404206
+      }
+    ],
+    "5. Implement `createTimeTravel` planning and scenes": [
+      {
+        "executionId": "03707696-1f84-4f5e-806a-b27a14bc721e",
+        "chatSessionId": "sess_0a198332-fc2d-4ff8-bc14-a161f076794a",
+        "timestamp": 1796110404421
+      }
+    ],
+    "5.2 Write property test for the read-only scope of `planRewind`": [
+      {
+        "executionId": "5a677576-012c-4cf5-b3f7-6b99e6cff637",
+        "chatSessionId": "sess_e1676123-3eb5-4f8a-b029-5e18333c7c2f",
+        "timestamp": 1796110616235
+      },
+      {
+        "executionId": "5a677576-012c-4cf5-b3f7-6b99e6cff637",
+        "chatSessionId": "sess_e1676123-3eb5-4f8a-b029-5e18333c7c2f",
+        "timestamp": 1796110820452
+      }
+    ],
+    "5.3 Write property test for the scene save/list round-trip": [
+      {
+        "executionId": "a3ba35ad-b6b1-4765-a414-385b57b21f3b",
+        "chatSessionId": "sess_03d7b12f-9514-49b3-ac7b-8c516a5f236a",
+        "timestamp": 1796111187616
+      },
+      {
+        "executionId": "a3ba35ad-b6b1-4765-a414-385b57b21f3b",
+        "chatSessionId": "sess_03d7b12f-9514-49b3-ac7b-8c516a5f236a",
+        "timestamp": 1796112073881
+      }
+    ],
+    "5.4 Write property test for scene sha validation": [
+      {
+        "executionId": "19adfc12-8125-4a12-8292-fe64abf1be6a",
+        "chatSessionId": "sess_1c57df10-8680-4a48-813c-38367686624f",
+        "timestamp": 1796112297611
+      },
+      {
+        "executionId": "19adfc12-8125-4a12-8292-fe64abf1be6a",
+        "chatSessionId": "sess_1c57df10-8680-4a48-813c-38367686624f",
+        "timestamp": 1796112436042
+      }
+    ],
+    "5.5 Write property test for planScene/planRewind equivalence": [
+      {
+        "executionId": "01285e9b-0da9-4e88-848c-b54ec040cf6e",
+        "chatSessionId": "sess_b5b5ade6-93f7-4178-9b97-3f35f12a0b9e",
+        "timestamp": 1796112725659
+      },
+      {
+        "executionId": "01285e9b-0da9-4e88-848c-b54ec040cf6e",
+        "chatSessionId": "sess_b5b5ade6-93f7-4178-9b97-3f35f12a0b9e",
+        "timestamp": 1796112914755
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "dfdb9b57-8324-4eec-9d4b-0e02c46cae30",
+        "chatSessionId": "sess_5167a178-502f-4165-ac5a-ce5f769e174f",
+        "timestamp": 1796113389685
+      }
+    ]
+  }
+}

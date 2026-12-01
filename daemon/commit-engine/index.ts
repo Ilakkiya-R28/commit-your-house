@@ -188,6 +188,11 @@ export function createCommitEngine(
       await queue.drain();
     },
 
+    async flush(): Promise<void> {
+      batcher?.flush();
+      await queue.drain();
+    },
+
     getLog(limit: number): Promise<LogEntry[]> {
       return readApi.getLog(repo.git, limit);
     },

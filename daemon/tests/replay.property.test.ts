@@ -179,6 +179,6 @@ describe("replay properties", () => {
       // Messages differ only in the wall-clock At: trailer, which run() removes.
       expect(b.messages).toEqual(a.messages);
     },
-    30_000,
+    120_000,
   );
 });

@@ -1,6 +1,10 @@
-# Tasks: event-capture
+# Implementation Plan: event-capture
 
-Estimated total: about 4 hours. Each task lists the requirements it covers.
+## Overview
+
+Implement the event-capture adapters in TypeScript under `daemon/adapters/`. Shared helpers (filter, cause detection, redaction) come first, then the Simulator adapter, then pure Home Assistant normalization and backoff code, then the Home Assistant adapter that wires them together, then a final checkpoint. Estimated total: about 4 hours. Each task lists the requirements it covers.
+
+## Tasks
 
 - [x] 1. Shared helpers (`daemon/adapters/shared/`)
   - [x] 1.1 `filter.ts`: `DEFAULT_NOISY_DOMAINS`, `isNoisy`, deep-equal, `isRealChange` _(Req 3.1, 3.2, 3.3, 3.4)_
@@ -31,4 +35,26 @@ Estimated total: about 4 hours. Each task lists the requirements it covers.
 
 - [~] 5. Checkpoint
   - [x] 5.1 Run `npm run build` and `npm test` in `daemon/`; both pass with no network or Docker _(Req 5.8)_
-  - [x] 5.2 Optional: manual smoke test against the Docker Home Assistant using the `crypt_kitchen`, `attic` and `seance_room` input booleans
+  - [ ] 5.2 Optional: manual smoke test against the Docker Home Assistant using the `crypt_kitchen`, `attic` and `seance_room` input booleans
+
+## Notes
+
+- Each task references the requirements it covers for traceability.
+- Task 5.2 is optional and needs the Docker Home Assistant instance running.
+- Run tests with `npm test` from `daemon/`.
+
+## Task Dependency Graph
+
+```json
+{
+  "waves": [
+    { "id": 0, "tasks": ["1.1", "1.2", "1.3", "2.1", "3.1", "3.2"] },
+    { "id": 1, "tasks": ["1.4", "2.2", "2.3", "2.4", "3.3", "4.1"] },
+    { "id": 2, "tasks": ["4.2", "4.3", "4.4"] },
+    { "id": 3, "tasks": ["4.5", "4.6"] },
+    { "id": 4, "tasks": ["4.7", "4.8"] },
+    { "id": 5, "tasks": ["5.1"] },
+    { "id": 6, "tasks": ["5.2"] }
+  ]
+}
+```

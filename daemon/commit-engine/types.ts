@@ -27,6 +27,11 @@ export interface DiffEntry {
 export interface CommitEngine {
   start(): Promise<void>;
   stop(): Promise<void>;
+  /**
+   * Commits any pending batched changes and waits for queued commits to
+   * finish. The engine keeps running and accepting changes afterwards.
+   */
+  flush(): Promise<void>;
   getLog(limit: number): Promise<LogEntry[]>;
   readStateAt(sha: string): Promise<EntityState[]>;
   diffStates(shaA: string, shaB: string): Promise<DiffEntry[]>;
