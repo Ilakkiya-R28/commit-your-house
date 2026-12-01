@@ -1,0 +1,407 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for serialization determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024833574
+    },
+    "2.2 Write property test for serialization round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024777847
+    },
+    "2.4 Write property test for HA_TOKEN redaction": {
+      "status": "passed",
+      "lastRunTimestamp": 1796024897651
+    },
+    "6.6 Write property test for diff identity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796053609433
+    },
+    "7.2 Write property test for history never shrinks": {
+      "status": "passed",
+      "lastRunTimestamp": 1796057099254
+    }
+  },
+  "executionHistory": {
+    "1.1 Create shared types and temp-dir test helper": [
+      {
+        "executionId": "8e5d3986-874f-41d9-b65d-4d9f0adfe2bc",
+        "chatSessionId": "sess_f39a995c-dadb-432f-9b83-41da9b333444",
+        "timestamp": 1796024197355
+      },
+      {
+        "executionId": "8e5d3986-874f-41d9-b65d-4d9f0adfe2bc",
+        "chatSessionId": "sess_f39a995c-dadb-432f-9b83-41da9b333444",
+        "timestamp": 1796024247129
+      }
+    ],
+    "1. Set up module skeleton and test helpers": [
+      {
+        "executionId": "8e5d3986-874f-41d9-b65d-4d9f0adfe2bc",
+        "chatSessionId": "sess_f39a995c-dadb-432f-9b83-41da9b333444",
+        "timestamp": 1796024247313
+      }
+    ],
+    "2.1 Implement `paths.ts` and `serializer.ts`": [
+      {
+        "executionId": "286fef0a-2f46-4602-8ef2-5500d408f0a2",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024348460
+      },
+      {
+        "executionId": "286fef0a-2f46-4602-8ef2-5500d408f0a2",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024577027
+      }
+    ],
+    "2. Implement paths and canonical serializer": [
+      {
+        "executionId": "286fef0a-2f46-4602-8ef2-5500d408f0a2",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024577240
+      }
+    ],
+    "2.2 Write property test for serialization round-trip": [
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024653378
+      },
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024720358
+      },
+      {
+        "executionId": "f87d4367-5334-4a62-887b-2f1ac88ce5d1",
+        "chatSessionId": "sess_b5d138e0-d4d3-49a1-a7ca-ac7cf17ad789",
+        "timestamp": 1796024750976
+      },
+      {
+        "executionId": "f87d4367-5334-4a62-887b-2f1ac88ce5d1",
+        "chatSessionId": "sess_b5d138e0-d4d3-49a1-a7ca-ac7cf17ad789",
+        "timestamp": 1796024785148
+      }
+    ],
+    "2.3 Write property test for serialization determinism": [
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024653680
+      },
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024720891
+      },
+      {
+        "executionId": "c2972660-7b27-4a62-935d-0b4c073e9c92",
+        "chatSessionId": "sess_757a8ebf-d391-4af5-809f-3426dae4c7b5",
+        "timestamp": 1796024809279
+      },
+      {
+        "executionId": "c2972660-7b27-4a62-935d-0b4c073e9c92",
+        "chatSessionId": "sess_757a8ebf-d391-4af5-809f-3426dae4c7b5",
+        "timestamp": 1796024841976
+      }
+    ],
+    "2.4 Write property test for HA_TOKEN redaction": [
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024653981
+      },
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024721434
+      },
+      {
+        "executionId": "e82351e2-bb50-4db6-bde6-327ee8d19451",
+        "chatSessionId": "sess_0915e6a1-df05-412a-a60a-613d9aec436b",
+        "timestamp": 1796024861663
+      },
+      {
+        "executionId": "e82351e2-bb50-4db6-bde6-327ee8d19451",
+        "chatSessionId": "sess_0915e6a1-df05-412a-a60a-613d9aec436b",
+        "timestamp": 1796024906438
+      }
+    ],
+    "2.5 Write unit tests for paths and serializer": [
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024654265
+      },
+      {
+        "executionId": "897716da-f0f0-464e-ba13-09c86df2a12c",
+        "chatSessionId": "sess_6fbb573c-3b86-429e-a1f5-8fa184c2f3dd",
+        "timestamp": 1796024721909
+      },
+      {
+        "executionId": "2befa6f6-49b3-482a-aab4-d6677d8cfe74",
+        "chatSessionId": "sess_0e48a50e-7e47-4348-a3a1-c126131ddaf9",
+        "timestamp": 1796024926644
+      },
+      {
+        "executionId": "2befa6f6-49b3-482a-aab4-d6677d8cfe74",
+        "chatSessionId": "sess_0e48a50e-7e47-4348-a3a1-c126131ddaf9",
+        "timestamp": 1796024970601
+      }
+    ],
+    "3.1 Implement `message.ts`": [
+      {
+        "executionId": "7d1a3261-ee60-4c65-8a63-d7dabab3e7b7",
+        "chatSessionId": "sess_f4080c64-43ef-42fa-9439-78e10f93e2b0",
+        "timestamp": 1796025015538
+      },
+      {
+        "executionId": "7d1a3261-ee60-4c65-8a63-d7dabab3e7b7",
+        "chatSessionId": "sess_f4080c64-43ef-42fa-9439-78e10f93e2b0",
+        "timestamp": 1796025066709
+      }
+    ],
+    "3. Implement message formatter": [
+      {
+        "executionId": "7d1a3261-ee60-4c65-8a63-d7dabab3e7b7",
+        "chatSessionId": "sess_f4080c64-43ef-42fa-9439-78e10f93e2b0",
+        "timestamp": 1796025066981
+      }
+    ],
+    "3.2 Write unit tests for the message formatter": [
+      {
+        "executionId": "49e5c5c8-dcdb-4ab9-bc62-27d0a925ac38",
+        "chatSessionId": "sess_3d544a21-891e-473d-8adb-cf6458317667",
+        "timestamp": 1796025097128
+      },
+      {
+        "executionId": "49e5c5c8-dcdb-4ab9-bc62-27d0a925ac38",
+        "chatSessionId": "sess_3d544a21-891e-473d-8adb-cf6458317667",
+        "timestamp": 1796025151635
+      }
+    ],
+    "4.1 Implement `batcher.ts`": [
+      {
+        "executionId": "ef043e1f-fecd-4cc1-ac33-eca4ef8855d8",
+        "chatSessionId": "sess_1fbc86ed-f8f2-4792-b31a-d393ff08bdda",
+        "timestamp": 1796025185466
+      },
+      {
+        "executionId": "ef043e1f-fecd-4cc1-ac33-eca4ef8855d8",
+        "chatSessionId": "sess_1fbc86ed-f8f2-4792-b31a-d393ff08bdda",
+        "timestamp": 1796025298572
+      }
+    ],
+    "4.2 Implement `queue.ts`": [
+      {
+        "executionId": "ef043e1f-fecd-4cc1-ac33-eca4ef8855d8",
+        "chatSessionId": "sess_1fbc86ed-f8f2-4792-b31a-d393ff08bdda",
+        "timestamp": 1796025185756
+      },
+      {
+        "executionId": "ef043e1f-fecd-4cc1-ac33-eca4ef8855d8",
+        "chatSessionId": "sess_1fbc86ed-f8f2-4792-b31a-d393ff08bdda",
+        "timestamp": 1796025298754
+      }
+    ],
+    "4. Implement batcher and commit queue": [
+      {
+        "executionId": "ef043e1f-fecd-4cc1-ac33-eca4ef8855d8",
+        "chatSessionId": "sess_1fbc86ed-f8f2-4792-b31a-d393ff08bdda",
+        "timestamp": 1796025298945
+      }
+    ],
+    "4.3 Write unit tests for batcher (fake timers) and queue": [
+      {
+        "executionId": "30b53841-186c-4737-9ff7-a38662dcd92d",
+        "chatSessionId": "sess_a8c54da4-1526-4b8b-aea4-8da28098d668",
+        "timestamp": 1796025329796
+      },
+      {
+        "executionId": "30b53841-186c-4737-9ff7-a38662dcd92d",
+        "chatSessionId": "sess_a8c54da4-1526-4b8b-aea4-8da28098d668",
+        "timestamp": 1796025386913
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "07f2ce03-0e9a-4092-a8a6-74c9bcde0490",
+        "chatSessionId": "sess_80fdac62-5113-44e3-9976-a00a1f72c571",
+        "timestamp": 1796025466553
+      },
+      {
+        "executionId": "07f2ce03-0e9a-4092-a8a6-74c9bcde0490",
+        "chatSessionId": "sess_80fdac62-5113-44e3-9976-a00a1f72c571",
+        "timestamp": 1796025496009
+      }
+    ],
+    "6.1 Implement `repo.ts`": [
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025542270
+      },
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025767691
+      }
+    ],
+    "6.2 Implement `read-api.ts`": [
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025542508
+      },
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025768040
+      }
+    ],
+    "6.3 Implement `createCommitEngine` in `index.ts`": [
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025771551
+      },
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025895378
+      }
+    ],
+    "6. Implement repo, read API and engine wiring": [
+      {
+        "executionId": "65742c39-812f-4029-969d-db54c1d2463e",
+        "chatSessionId": "sess_a153f660-c28f-4497-a333-69661b71d337",
+        "timestamp": 1796025895636
+      }
+    ],
+    "6.4 Write unit tests for repo lifecycle and engine behavior": [
+      {
+        "executionId": "c2109211-7f09-4d05-a3d2-a465df046fde",
+        "chatSessionId": "sess_7bfa73d5-dbbb-4405-ac64-6a8256e717a5",
+        "timestamp": 1796025947066
+      },
+      {
+        "executionId": "c2109211-7f09-4d05-a3d2-a465df046fde",
+        "chatSessionId": "sess_7bfa73d5-dbbb-4405-ac64-6a8256e717a5",
+        "timestamp": 1796026054538
+      }
+    ],
+    "6.5 Write unit tests for the Read API": [
+      {
+        "executionId": "55f22485-bd9c-42d1-8027-f7965ce76eb6",
+        "chatSessionId": "sess_06ead7cf-a53a-4b16-851d-8ce293d704c4",
+        "timestamp": 1796050484802
+      },
+      {
+        "executionId": "de5a0049-a927-452c-b51b-55ac326e2cc9",
+        "chatSessionId": "sess_3465aef3-22b6-4091-98d3-e0be3c8421a3",
+        "timestamp": 1796051892928
+      },
+      {
+        "executionId": "da76a587-0564-42f3-82dc-cbd23764c5b1",
+        "chatSessionId": "sess_3465aef3-22b6-4091-98d3-e0be3c8421a3",
+        "timestamp": 1796052682025
+      },
+      {
+        "executionId": "da76a587-0564-42f3-82dc-cbd23764c5b1",
+        "chatSessionId": "sess_3465aef3-22b6-4091-98d3-e0be3c8421a3",
+        "timestamp": 1796052857925
+      }
+    ],
+    "6.6 Write property test for diff identity": [
+      {
+        "executionId": "0a00f990-d35c-4c93-ac32-80ada348e4ba",
+        "chatSessionId": "sess_c6377965-e3e0-4c8d-8fbf-53880e2e90c4",
+        "timestamp": 1796052953738
+      },
+      {
+        "executionId": "d28482d9-2c57-4aa4-b6f6-b3e9bd468d5d",
+        "chatSessionId": "sess_c6377965-e3e0-4c8d-8fbf-53880e2e90c4",
+        "timestamp": 1796053456109
+      },
+      {
+        "executionId": "d28482d9-2c57-4aa4-b6f6-b3e9bd468d5d",
+        "chatSessionId": "sess_c6377965-e3e0-4c8d-8fbf-53880e2e90c4",
+        "timestamp": 1796053621664
+      }
+    ],
+    "7.1 Write property tests for replay, commit count and cross-run determinism": [
+      {
+        "executionId": "96cdc499-aca9-433b-be76-a51add6ee68e",
+        "chatSessionId": "sess_67447e20-5874-4280-bb61-2f203ac7b1fd",
+        "timestamp": 1796053788645
+      },
+      {
+        "executionId": "25850cdc-0957-4e16-98f7-bdd90dde89ca",
+        "chatSessionId": "sess_52544e3f-5aeb-4c0e-9eff-208ebac36669",
+        "timestamp": 1796056719690
+      },
+      {
+        "executionId": "25850cdc-0957-4e16-98f7-bdd90dde89ca",
+        "chatSessionId": "sess_52544e3f-5aeb-4c0e-9eff-208ebac36669",
+        "timestamp": 1796056825804
+      }
+    ],
+    "7.2 Write property test for history never shrinks": [
+      {
+        "executionId": "96cdc499-aca9-433b-be76-a51add6ee68e",
+        "chatSessionId": "sess_67447e20-5874-4280-bb61-2f203ac7b1fd",
+        "timestamp": 1796053788989
+      },
+      {
+        "executionId": "c37567a8-6ddd-4d62-bbd2-e42a0980f253",
+        "chatSessionId": "sess_e85d5042-4690-4cb7-905b-9998310fc6d2",
+        "timestamp": 1796056967177
+      },
+      {
+        "executionId": "c37567a8-6ddd-4d62-bbd2-e42a0980f253",
+        "chatSessionId": "sess_e85d5042-4690-4cb7-905b-9998310fc6d2",
+        "timestamp": 1796057109047
+      }
+    ],
+    "7.3 Write the forbidden-operations source scan test": [
+      {
+        "executionId": "96cdc499-aca9-433b-be76-a51add6ee68e",
+        "chatSessionId": "sess_67447e20-5874-4280-bb61-2f203ac7b1fd",
+        "timestamp": 1796053789148
+      },
+      {
+        "executionId": "ababfc22-a258-4fa2-b71a-b3d2a2b3634a",
+        "chatSessionId": "sess_e5dab628-e614-423f-89cb-38d5a2213a3d",
+        "timestamp": 1796057254051
+      },
+      {
+        "executionId": "ababfc22-a258-4fa2-b71a-b3d2a2b3634a",
+        "chatSessionId": "sess_e5dab628-e614-423f-89cb-38d5a2213a3d",
+        "timestamp": 1796057282338
+      }
+    ],
+    "7. Engine-level properties and safety scan": [
+      {
+        "executionId": "38c5feeb-7594-4e62-8617-4ac457eeb66a",
+        "chatSessionId": "sess_ec5e07b4-73b3-4567-bc70-70c727805714",
+        "timestamp": 1796054852508
+      },
+      {
+        "executionId": "69441651-3321-4a06-b719-e66a8e3ad1a7",
+        "chatSessionId": "sess_ec5e07b4-73b3-4567-bc70-70c727805714",
+        "timestamp": 1796056069245
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "ababfc22-a258-4fa2-b71a-b3d2a2b3634a",
+        "chatSessionId": "sess_e5dab628-e614-423f-89cb-38d5a2213a3d",
+        "timestamp": 1796057285289
+      },
+      {
+        "executionId": "ababfc22-a258-4fa2-b71a-b3d2a2b3634a",
+        "chatSessionId": "sess_e5dab628-e614-423f-89cb-38d5a2213a3d",
+        "timestamp": 1796057396936
+      }
+    ]
+  }
+}
