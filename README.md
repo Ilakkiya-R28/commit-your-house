@@ -1,3 +1,6 @@
+![The house, the timeline and the ghost guide](docs/ui.png)
+![Rewind preview: the front door needs your approval](docs/rewind-plan.png)
+
 # commit-your-house
 Version control for the physical world - track, compare, and restore smart-home states using Git.
 
