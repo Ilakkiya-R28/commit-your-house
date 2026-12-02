@@ -33,7 +33,7 @@ Implement the event-capture adapters in TypeScript under `daemon/adapters/`. Sha
   - [x] 4.7 `ha/index.ts` exports
   - [x] 4.8 Test: connect to a closed local port with a capturing logger; assert the token never appears _(Req 5.7)_
 
-- [~] 5. Checkpoint
+- [ ] 5. Checkpoint
   - [x] 5.1 Run `npm run build` and `npm test` in `daemon/`; both pass with no network or Docker _(Req 5.8)_
   - [ ] 5.2 Optional: manual smoke test against the Docker Home Assistant using the `crypt_kitchen`, `attic` and `seance_room` input booleans
 

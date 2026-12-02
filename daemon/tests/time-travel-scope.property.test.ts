@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import fc from "fast-check";
 import { simpleGit } from "simple-git";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { SimulatorAdapter } from "../adapters/simulator/simulator-adapter.js";
 import { createCommitEngine } from "../commit-engine/index.js";
 import { createTimeTravel } from "../time-travel/index.js";
@@ -49,6 +49,55 @@ describe("time-travel read/write scope property", () => {
                 await tt.planRewind(target);
                 const after = await snapshot();
                 expect(after).toEqual(before);
+              },
+            ),
+            { numRuns: 8 },
+          );
+        } finally {
+          await engine.stop();
+        }
+      });
+    },
+    120_000,
+  );
+});
+
+describe("time-travel stale plan property", () => {
+  it(
+    "Feature: time-travel, Property 6: Stale plans are rejected",
+    async () => {
+      // **Validates: Requirements 3.16**
+      await withTempDir(async (tmp) => {
+        const sim = new SimulatorAdapter();
+        const engine = createCommitEngine(sim, { dataDir: tmp, batchWindowMs: 1 });
+        await engine.start();
+        try {
+          const git = simpleGit({ baseDir: join(tmp, "house-repo") });
+          const tt = createTimeTravel(sim, engine, git);
+          const applySpy = vi.spyOn(sim, "applyState");
+          // A running counter makes every triggered brightness unique, so each event changes state and moves HEAD.
+          let counter = 1;
+          await fc.assert(
+            fc.asyncProperty(
+              fc.array(fc.constantFrom(...ENTITIES), { minLength: 1, maxLength: 6 }),
+              async (ids) => {
+                // Make sure the repo has history to plan against.
+                await sim.trigger(ids[0]!, { state: "on", attributes: { brightness: counter++ } }, "user");
+                await engine.flush();
+                const log = await engine.getLog(50);
+                const target = log[log.length - 1]!.sha;
+                const plan = await tt.planRewind(target);
+
+                for (const id of ids) {
+                  await sim.trigger(id, { state: "on", attributes: { brightness: counter++ } }, "user");
+                }
+                await engine.flush();
+                const headNow = (await engine.getLog(1))[0]!.sha;
+                expect(headNow).not.toBe(plan.headSha);
+
+                applySpy.mockClear();
+                await expect(tt.applyRewind(plan, [])).rejects.toThrow(/stale/i);
+                expect(applySpy).not.toHaveBeenCalled();
               },
             ),
             { numRuns: 8 },

@@ -104,55 +104,55 @@ Implement `daemon/safety/` and `daemon/time-travel/` in TypeScript as small modu
     - `planRewind` with an invalid/unknown sha rejects naming the sha, `targetSha === headSha` yields an empty plan, `listScenes()` is `[]` on a fresh repo, `planScene` with an unknown name rejects naming the name
     - _Requirements: 1.9, 1.10, 4.6, 4.8_
 
-- [-] 6. Checkpoint - Ensure all tests pass
+- [x] 6. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 7. Implement `applyRewind` and wire `createTimeTravel`
-  - [ ] 7.1 Implement `applyRewind` in `daemon/time-travel/index.ts`
+- [x] 7. Implement `applyRewind` and wire `createTimeTravel`
+  - [x] 7.1 Implement `applyRewind` in `daemon/time-travel/index.ts`
     - Validate the `__brand` marker and that current HEAD (via `commitEngine.getLog(1)`) still equals `plan.headSha`, rejecting before any `applyState` call otherwise
     - For each `PlanAction` in order, recompute status via `classifyAction`/approvals and call `adapter.applyState(entityId, to)` when `will_apply` or approved `needs_approval`; catch rejections into `ActionResult { outcome: "failed", error }`; record `"skipped"` otherwise; continue past failures
     - After the loop, call `commitEngine.flush()`, compare new HEAD to `plan.headSha`, and when different create the `Rewind_Tag` via `uniqueTagName` and return its name, otherwise return `tag: null`
     - _Requirements: 2.9, 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15, 3.16_
 
-  - [ ] 7.2 Wire `createTimeTravel(adapter, commitEngine, git, options)` in `daemon/time-travel/index.ts`
+  - [x] 7.2 Wire `createTimeTravel(adapter, commitEngine, git, options)` in `daemon/time-travel/index.ts`
     - Constructs a `SafetyPolicy` from `options` and exposes `planRewind`, `applyRewind`, `saveScene`, `listScenes`, `planScene`
     - _Requirements: 1.1, 3.1_
 
-  - [ ]* 7.3 Write property test for applied calls and results
+  - [x] 7.3 Write property test for applied calls and results
     - **Property 4: Applied calls and results match plan status exactly**
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.11, 3.12**
 
-  - [ ]* 7.4 Write property test for the write-scope of `applyRewind`
+  - [x] 7.4 Write property test for the write-scope of `applyRewind`
     - **Property 3: planRewind and applyRewind are read/write-scoped as declared** (the `applyRewind`/protected-entity half)
     - **Validates: Requirements 2.9, 3.4**
 
-  - [ ]* 7.5 Write property test for stale plan rejection
+  - [x] 7.5 Write property test for stale plan rejection
     - **Property 6: Stale plans are rejected**
     - **Validates: Requirements 3.16**
 
-  - [ ] 7.6 Write unit tests for `applyRewind`
+  - [x] 7.6 Write unit tests for `applyRewind`
     - Hand-built non-`RewindPlan` object is rejected with zero `applyState` calls, zero-change plan returns `tag: null`, end-to-end apply through the Simulator_Adapter produces a `Cause: ghost` commit visible via `getLog` and a matching `Rewind_Tag`
     - _Requirements: 3.6, 3.7, 3.8, 3.9, 3.15_
 
-- [ ] 8. Checkpoint - Ensure all tests pass
+- [x] 8. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 9. Round-trip, history and forbidden-operations tests
-  - [ ] 9.1 Write property test for rewind round-trip and idempotence
+- [x] 9. Round-trip, history and forbidden-operations tests
+  - [x] 9.1 Write property test for rewind round-trip and idempotence
     - **Property 7: Rewind round-trip and idempotence**
     - **Validates: Requirements 3.17, 3.18**
 
-  - [ ] 9.2 Write property test for history growth and ancestor-chain preservation
+  - [x] 9.2 Write property test for history growth and ancestor-chain preservation
     - **Property 5: History only grows and stays an ancestor chain**
     - Auto-approve all `needs_approval` actions when generating `applyRewind` calls to keep the sequence deterministic
     - **Validates: Requirements 3.6, 3.13, 3.14**
 
-  - [ ] 9.3 Extend the forbidden-operations source scan
+  - [x] 9.3 Extend the forbidden-operations source scan
     - Update `daemon/tests/forbidden-operations.test.ts` to also scan `daemon/time-travel` and `daemon/safety` for `reset`, `rebase`, `amend`, `force`, `push` (case-insensitive substrings), failing with the file, line and matched text
     - Keep comments and identifiers in `daemon/time-travel` and `daemon/safety` free of these words so the scan passes
     - _Requirements: 6.1, 6.2, 6.3_
 
-- [ ] 10. Final checkpoint - Ensure all tests pass
+- [x] 10. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

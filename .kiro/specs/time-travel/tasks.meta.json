@@ -39,6 +39,26 @@
     "5.5 Write property test for planScene/planRewind equivalence": {
       "status": "passed",
       "lastRunTimestamp": 1796112903238
+    },
+    "7.3 Write property test for applied calls and results": {
+      "status": "passed",
+      "lastRunTimestamp": 1796124120943
+    },
+    "7.4 Write property test for the write-scope of `applyRewind`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796125536471
+    },
+    "7.5 Write property test for stale plan rejection": {
+      "status": "passed",
+      "lastRunTimestamp": 1796127112815
+    },
+    "9.1 Write property test for rewind round-trip and idempotence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796130816683
+    },
+    "9.2 Write property test for history growth and ancestor-chain preservation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796130840702
     }
   },
   "executionHistory": {
@@ -339,6 +359,182 @@
         "executionId": "dfdb9b57-8324-4eec-9d4b-0e02c46cae30",
         "chatSessionId": "sess_5167a178-502f-4165-ac5a-ce5f769e174f",
         "timestamp": 1796113389685
+      }
+    ],
+    "7.1 Implement `applyRewind` in `daemon/time-travel/index.ts`": [
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796119373244
+      },
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796119732441
+      }
+    ],
+    "7.2 Wire `createTimeTravel(adapter, commitEngine, git, options)` in `daemon/time-travel/index.ts`": [
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796119736674
+      },
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796121221384
+      }
+    ],
+    "7.6 Write unit tests for `applyRewind`": [
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796121225293
+      },
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796122693448
+      }
+    ],
+    "7. Implement `applyRewind` and wire `createTimeTravel`": [
+      {
+        "executionId": "1dd6feaa-5e73-424d-b968-d019379e3042",
+        "chatSessionId": "sess_9cad457a-84e9-4d3b-b374-d2499815f4b7",
+        "timestamp": 1796122693949
+      }
+    ],
+    "7.3 Write property test for applied calls and results": [
+      {
+        "executionId": "aa485da7-767c-4c0d-b1c5-5442fce4d90a",
+        "chatSessionId": "sess_ea4dba7f-95ce-4d62-a9e4-9e0c74653199",
+        "timestamp": 1796124069121
+      },
+      {
+        "executionId": "aa485da7-767c-4c0d-b1c5-5442fce4d90a",
+        "chatSessionId": "sess_ea4dba7f-95ce-4d62-a9e4-9e0c74653199",
+        "timestamp": 1796124130414
+      }
+    ],
+    "7.4 Write property test for the write-scope of `applyRewind`": [
+      {
+        "executionId": "0b022e7e-43d9-4989-817d-8d8c055aa81b",
+        "chatSessionId": "sess_3d596515-a8f8-4b7a-bb08-4102af3fc366",
+        "timestamp": 1796125506868
+      },
+      {
+        "executionId": "0b022e7e-43d9-4989-817d-8d8c055aa81b",
+        "chatSessionId": "sess_3d596515-a8f8-4b7a-bb08-4102af3fc366",
+        "timestamp": 1796125545434
+      }
+    ],
+    "7.5 Write property test for stale plan rejection": [
+      {
+        "executionId": "62636712-826c-4b07-8b2b-1e81b7117577",
+        "chatSessionId": "sess_f49de8a7-8b51-4cee-bba7-03a4851a2433",
+        "timestamp": 1796126865272
+      },
+      {
+        "executionId": "62636712-826c-4b07-8b2b-1e81b7117577",
+        "chatSessionId": "sess_f49de8a7-8b51-4cee-bba7-03a4851a2433",
+        "timestamp": 1796127124284
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "94a72634-b68b-4c70-b560-96d600533b93",
+        "chatSessionId": "sess_981fc58d-fca6-4460-ab73-d87207a65485",
+        "timestamp": 1796127512536
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130689662
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130693273
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130861969
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796131281311
+      }
+    ],
+    "9.1 Write property test for rewind round-trip and idempotence": [
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130693576
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130702532
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130856925
+      }
+    ],
+    "9.2 Write property test for history growth and ancestor-chain preservation": [
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130693907
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130702845
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130857440
+      }
+    ],
+    "9.3 Extend the forbidden-operations source scan": [
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130694091
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130703057
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130857930
+      }
+    ],
+    "10. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130694344
+      },
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796131286978
+      }
+    ],
+    "9. Round-trip, history and forbidden-operations tests": [
+      {
+        "executionId": "c202f6ff-c9d3-41eb-9726-08e2aee740ae",
+        "chatSessionId": "sess_8b756e44-969c-4293-b9d0-8b1d9f04a320",
+        "timestamp": 1796130858070
       }
     ]
   }

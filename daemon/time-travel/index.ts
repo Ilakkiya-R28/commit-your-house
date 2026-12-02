@@ -2,9 +2,15 @@ import type { SimpleGit } from "simple-git";
 import type { DeviceAdapter } from "../adapters/types.js";
 import type { CommitEngine } from "../commit-engine/types.js";
 import { createSafetyPolicy } from "../safety/index.js";
-import { buildPlan } from "./plan.js";
-import { SCENE_NAME_PATTERN, sceneTagName } from "./tags.js";
+import { buildPlan, classifyAction } from "./plan.js";
+import {
+  SCENE_NAME_PATTERN,
+  rewindTagBase,
+  sceneTagName,
+  uniqueTagName,
+} from "./tags.js";
 import type {
+  ActionResult,
   RewindPlan,
   RewindResult,
   Scene,
@@ -32,7 +38,7 @@ export interface TimeTravel {
 const SCENE_PREFIX = "scene/";
 
 export function createTimeTravel(
-  _adapter: DeviceAdapter,
+  adapter: DeviceAdapter,
   commitEngine: CommitEngine,
   git: SimpleGit,
   options?: TimeTravelOptions,
@@ -127,8 +133,57 @@ export function createTimeTravel(
     return planRewind(sha);
   }
 
-  async function applyRewind(): Promise<RewindResult> {
-    throw new Error("applyRewind is not implemented yet");
+  async function applyRewind(
+    plan: RewindPlan,
+    approvals: string[],
+  ): Promise<RewindResult> {
+    if (
+      typeof plan !== "object" ||
+      plan === null ||
+      plan.__brand !== "RewindPlan" ||
+      !Array.isArray(plan.actions)
+    ) {
+      throw new Error("plan must be previewed first: call planRewind or planScene");
+    }
+    const currentHead = (await commitEngine.getLog(1))[0]?.sha;
+    if (currentHead !== plan.headSha) {
+      throw new Error(
+        `plan is stale: planned at ${plan.headSha} but HEAD is now ${String(currentHead)}`,
+      );
+    }
+
+    const approved = new Set(Array.isArray(approvals) ? approvals : []);
+    const results: ActionResult[] = [];
+    for (const action of plan.actions) {
+      // Recompute from the safety policy so a protected entity is never auto-applied.
+      const fresh = classifyAction(action.entityId, action.from, action.to, safety);
+      const allowed =
+        fresh.status === "will_apply" ||
+        (fresh.status === "needs_approval" && approved.has(action.entityId));
+      if (!allowed || fresh.to === null) {
+        results[results.length] = { entityId: action.entityId, outcome: "skipped" };
+        continue;
+      }
+      try {
+        await adapter.applyState(action.entityId, fresh.to);
+        results[results.length] = { entityId: action.entityId, outcome: "applied" };
+      } catch (err) {
+        results[results.length] = {
+          entityId: action.entityId,
+          outcome: "failed",
+          error: err instanceof Error ? err.message : String(err),
+        };
+      }
+    }
+
+    await commitEngine.flush();
+    const newHead = (await commitEngine.getLog(1))[0]?.sha ?? plan.headSha;
+    let tag: string | null = null;
+    if (newHead !== plan.headSha) {
+      tag = await uniqueTagName(rewindTagBase(plan.targetSha, new Date()), tagExists);
+      await git.raw(["tag", tag, newHead]);
+    }
+    return { actions: results, tag, sha: newHead };
   }
 
   return { planRewind, applyRewind, saveScene, listScenes, planScene };
