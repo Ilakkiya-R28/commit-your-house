@@ -1,11 +1,15 @@
+## Commit-Your-House
+Live_Demo: https://commit-your-house.onrender.com/
+Version control for the physical world - track, compare, and restore smart-home states using Git.
+
+## Images
+
 ![The house, the timeline and the ghost guide](docs/Ui.png)
 
 ![Rewind preview: the front door needs your approval](docs/Rewind_plan.png)
 
 ![Kiro MCP summary of the house history](docs/Kiro_mcp.png)
 
-# commit-your-house
-Version control for the physical world - track, compare, and restore smart-home states using Git.
 
 ## What it does
 
