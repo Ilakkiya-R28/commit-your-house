@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Fast tests on core save",
+  "description": "When a file in daemon/commit-engine, daemon/time-travel or daemon/safety is saved, run only `npm run test:fast` in daemon/ and report failures. Never runs the git-backed tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "daemon/commit-engine/**/*.ts",
+      "daemon/time-travel/**/*.ts",
+      "daemon/safety/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source file in daemon/commit-engine, daemon/time-travel or daemon/safety was just saved. Run exactly one command: `npm run test:fast` with the working directory set to daemon/. Do not run `npm run test:git`, `vitest` directly, or any other test command, and do not run any git-backed or property test file by name. If it passes, reply with one line saying so. If it fails, list each failing test file and test name with the key assertion or error message, and say which saved file is the likely cause. Do not edit any files or try to fix anything unless I ask."
+  }
+}

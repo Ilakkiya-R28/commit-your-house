@@ -1,0 +1,29 @@
+{
+    "mcpServers":  {
+                       "house-history":  {
+                                             "command":  "uvx",
+                                             "args":  [
+                                                          "mcp-server-git",
+                                                          "--repository",
+                                                          "data/house-repo"
+                                                      ],
+                                             "disabled":  false,
+                                             "autoApprove":  [
+                                                                 "git_status",
+                                                                 "git_log",
+                                                                 "git_show",
+                                                                 "git_diff",
+                                                                 "git_diff_unstaged",
+                                                                 "git_diff_staged"
+                                                             ],
+                                             "disabledTools":  [
+                                                                   "git_reset",
+                                                                   "git_checkout",
+                                                                   "git_commit",
+                                                                   "git_add",
+                                                                   "git_merge",
+                                                                   "git_create_branch"
+                                                               ]
+                                         }
+                   }
+}
