@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import cors from "@fastify/cors";
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastify";
-import type { SimulatorAdapter } from "../adapters/simulator/index.js";
+import { DEMO_HOUSE, type SimulatorAdapter } from "../adapters/simulator/index.js";
+import { isRealChange } from "../adapters/shared/filter.js";
 import type { DeviceAdapter } from "../adapters/types.js";
 import type { CommitEngine, LogEntry } from "../commit-engine/types.js";
 import type { RewindPlan, TimeTravel } from "../time-travel/index.js";
@@ -104,7 +105,11 @@ export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
     reply.status(404).send({ error: "not_found", message: "Nothing lurks at that address." }),
   );
 
-  app.get("/api/state", async () => ({ entities: await deps.adapter.getAllStates() }));
+  // `simulator` tells the UI whether /api/sim/* routes exist (additive; old clients ignore it).
+  app.get("/api/state", async () => ({
+    entities: await deps.adapter.getAllStates(),
+    simulator: deps.sim !== undefined,
+  }));
 
   app.get("/api/log", async (req) => {
     const raw = (req.query as Record<string, unknown>).limit;
@@ -301,7 +306,22 @@ export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
       await sim.trigger(entityId, { state, ...(attributes ? { attributes } : {}) }, "user");
       return { ok: true };
     });
-  }
+    // Simulator-only demo reset. It restores the PRETEND house to DEMO_HOUSE, which
+    // includes protected entities such as lock.front_door. That is acceptable only
+    // because these are simulated devices (this route does not exist for ADAPTER=ha).
+    // History stays append-only: each restore is a NEW commit with cause "ghost".
+    app.post("/api/sim/reset", async () => {
+      const current = new Map((await sim.getAllStates()).map((e) => [e.entityId, e]));
+      const changed: string[] = [];
+      for (const seeded of DEMO_HOUSE) {
+        const now = current.get(seeded.entityId) ?? null;
+        if (now === null || !isRealChange(now, seeded)) continue;
+        await sim.trigger(seeded.entityId, { state: seeded.state, attributes: seeded.attributes }, "ghost");
+        changed.push(seeded.entityId);
+      }
+      if (changed.length > 0) await deps.engine.flush();
+      return { ok: true, changed };
+    });  }
 
   return app;
 }
