@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import cors from "@fastify/cors";
+import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { DEMO_HOUSE, type SimulatorAdapter } from "../adapters/simulator/index.js";
 import { isRealChange } from "../adapters/shared/filter.js";
@@ -14,7 +15,10 @@ export interface ApiDeps {
   timeTravel: TimeTravel;
   /** Present only for ADAPTER=simulator. Enables /api/sim/* routes. */
   sim?: SimulatorAdapter;
+  /** Allowed origin(s), comma-separated. Empty string disables CORS (same-origin). Default http://localhost:5173. */
   corsOrigin?: string;
+  /** Folder with the built web UI. When set, it is served at "/" with an SPA fallback. */
+  webDist?: string;
   logger?: FastifyServerOptions["logger"];
   /** How often the stream checks for a new commit while someone is listening. */
   headPollMs?: number;
@@ -55,11 +59,37 @@ function parseSha(v: unknown, what = "sha"): string {
 
 export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
   const app = Fastify({ logger: deps.logger ?? false });
-  await app.register(cors, {
-    origin: deps.corsOrigin ?? "http://localhost:5173",
-    methods: ["GET", "POST", "OPTIONS"],
-  });
+  const origins = (deps.corsOrigin ?? "http://localhost:5173")
+    .split(",")
+    .map((o) => o.trim())
+    .filter((o) => o !== "");
+  if (origins.length > 0) {
+    await app.register(cors, {
+      origin: origins.length === 1 ? (origins[0] as string) : origins,
+      methods: ["GET", "POST", "OPTIONS"],
+    });
+  }
+  const spaIndex = deps.webDist !== undefined ? "index.html" : null;
+  if (deps.webDist !== undefined) {
+    await app.register(fastifyStatic, {
+      root: deps.webDist,
+      wildcard: false,
+      cacheControl: false,
+      setHeaders: (res, filePath) => {
+        const p = filePath.replace(/\\/g, "/");
+        res.setHeader(
+          "Cache-Control",
+          p.includes("/assets/") ? "public, max-age=31536000, immutable" : "no-cache",
+        );
+      },
+    });
+  }
 
+  /** The request origin when it is allowed, else the first configured origin, else null (same-origin). */
+  function allowOrigin(requestOrigin: string | undefined): string | null {
+    if (requestOrigin !== undefined && origins.includes(requestOrigin)) return requestOrigin;
+    return origins[0] ?? null;
+  }
   const maxPlans = deps.maxPlans ?? 50;
   const plans = new Map<string, RewindPlan>();
   function storePlan(plan: RewindPlan): string {
@@ -101,9 +131,18 @@ export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
     });
   });
 
-  app.setNotFoundHandler((_req, reply) =>
-    reply.status(404).send({ error: "not_found", message: "Nothing lurks at that address." }),
-  );
+  app.setNotFoundHandler((req, reply) => {
+    const path = req.url.split("?")[0] ?? "";
+    const accept = req.headers.accept ?? "";
+    const wantsHtml = accept.includes("text/html") || accept.includes("*/*");
+    const isApi = path === "/api" || path.startsWith("/api/");
+    if (spaIndex !== null && !isApi && (req.method === "GET" || req.method === "HEAD") && wantsHtml) {
+      return reply.header("Cache-Control", "no-cache").type("text/html; charset=utf-8").sendFile(spaIndex);
+    }
+    return reply.status(404).send({ error: "not_found", message: "Nothing lurks at that address." });
+  });
+
+  app.get("/api/health", async () => ({ ok: true }));
 
   // `simulator` tells the UI whether /api/sim/* routes exist (additive; old clients ignore it).
   app.get("/api/state", async () => ({
@@ -253,8 +292,9 @@ export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
       Connection: "keep-alive",
-      "Access-Control-Allow-Origin": deps.corsOrigin ?? "http://localhost:5173",
-      Vary: "Origin",
+      ...(allowOrigin(req.headers.origin) !== null
+        ? { "Access-Control-Allow-Origin": allowOrigin(req.headers.origin) as string, Vary: "Origin" }
+        : {}),
     });
     res.write("retry: 3000\n: the ghost is listening\n\n");
     const send = (c: LogEntry): void => {
@@ -321,7 +361,8 @@ export async function buildApi(deps: ApiDeps): Promise<FastifyInstance> {
       }
       if (changed.length > 0) await deps.engine.flush();
       return { ok: true, changed };
-    });  }
+    });
+  }
 
   return app;
 }

@@ -61,6 +61,8 @@ HA_TOKEN=your-long-lived-access-token
 | `HA_URL` | `http://localhost:8123` | Home Assistant address (only with `ADAPTER=ha`) |
 | `HA_TOKEN` | empty | Long-lived access token (only with `ADAPTER=ha`) |
 | `PORT` | `4000` | API port |
+| `HOST` | `0.0.0.0` | Address the daemon listens on |
+| `CORS_ORIGIN` | `http://localhost:5173` | Allowed browser origin(s), comma-separated. Empty means same-origin only |
 | `DATA_DIR` | `<project root>/data` | Where the runtime git repo lives (`data/house-repo`) |
 
 `.env` is git-ignored. The token is never logged or committed.
@@ -79,6 +81,33 @@ Simulator notes:
 - **Safety policy** (`daemon/safety/`): decides which entities are protected. Protected entities are never auto-restored.
 - **API** (`daemon/api/`, Fastify): `GET /api/state`, `/api/log`, `/api/diff/:a/:b`, `/api/scenes`, `/api/stream` (server-sent events), `POST /api/rewind/plan` and `POST /api/rewind/apply`. Apply uses only the plan stored by the server, never one sent by the client.
 - **UI** (`web/`, React + Vite): the house view, a timeline of commits, the rewind preview with per-item approvals, and scenes, guided by a friendly ghost.
+
+## Deploy
+
+The `Dockerfile` builds one service. It builds the web UI first (`web/`, Vite), then installs the daemon (`daemon/`) and starts it with `tsx`. The daemon serves the UI at `/` and the API under `/api`, so the browser uses one origin and needs no CORS setup.
+
+```
+docker build -t commit-your-house .
+docker run -p 4000:4000 commit-your-house
+```
+
+Open http://localhost:4000. Hosts such as Render or Railway can build the same `Dockerfile`. They set `PORT` themselves, and the daemon reads it.
+
+| Variable | Default in the image | Meaning |
+| --- | --- | --- |
+| `ADAPTER` | `simulator` | `simulator` or `ha` |
+| `PORT` | `4000` | Port the daemon listens on |
+| `HOST` | `0.0.0.0` | Address the daemon listens on |
+| `DATA_DIR` | `/tmp/house-data` | Where the runtime git repo lives |
+| `WEB_DIST` | `/app/web/dist` | Built web UI to serve. Unset uses `web/dist` when it exists |
+| `CORS_ORIGIN` | `http://localhost:5173` | Allowed origin(s), comma-separated. Not needed when the UI is served by the daemon |
+| `HA_URL` | none | Home Assistant address (only with `ADAPTER=ha`) |
+| `HA_TOKEN` | none | Long-lived access token (only with `ADAPTER=ha`). Set it as a host secret, never in the image |
+| `VITE_API_URL` | unset | Build-time only. API base URL for the web build. Unset means same origin in production and `http://localhost:4000` in dev |
+
+- **Health check:** point the host at `GET /api/health`. It returns `{"ok":true}` and needs no auth.
+- **Ephemeral data:** `DATA_DIR=/tmp/house-data` is wiped on every redeploy, so history resets. With `ADAPTER=simulator` the daemon seeds the demo history and the `movie-night` scene again when it starts with an empty repo. It never auto-seeds with `ADAPTER=ha`.
+- **Live demo:** the hosted demo uses the simulator, not real devices.
 
 ## Testing
 

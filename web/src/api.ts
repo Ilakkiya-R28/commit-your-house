@@ -1,4 +1,11 @@
-export const API_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+/**
+ * Base URL for every request, including the EventSource. VITE_API_URL wins when set.
+ * Otherwise it is "" (relative, same origin) in production builds, where the daemon
+ * serves the UI, and http://localhost:4000 in dev.
+ */
+export const API_URL: string = (
+  import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://localhost:4000" : "")
+).replace(/\/+$/, "");
 
 export interface Entity {
   entityId: string;
